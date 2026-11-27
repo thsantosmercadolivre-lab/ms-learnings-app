@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>MS Learnings · prévia do app</title>
+<link rel="icon" type="image/png" href="app/icons/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@500;600;700;800&family=Oswald:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f4eefa; --ink: #1e1a26; --muted: #6d6579; --rosa: #f0509a; --rosa-escuro: #c7357a;
+    --roxo: #7b3fd1; --roxo-escuro: #5b2a9f; --roxo-claro: #ece2fb; --lilas: #b89ad8; --ouro: #ffc23d; --verde: #2fbf71;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Montserrat', system-ui, sans-serif; }
+  body { min-height: 100vh; overflow-x: hidden; }
+  .bolha { position: fixed; border-radius: 50%; z-index: 0; animation: deriva 14s ease-in-out infinite alternate; }
+  .b1 { width: 520px; height: 520px; background: #e6d8fa; right: -160px; top: -160px; }
+  .b2 { width: 380px; height: 380px; background: #fde3ef; left: -140px; bottom: -120px; animation-delay: -5s; }
+  .b3 { width: 160px; height: 160px; background: #fff3d6; left: 46%; top: 8%; animation-delay: -9s; }
+  @keyframes deriva { to { transform: translate(30px, 40px) scale(1.06); } }
+
+  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 32px 24px 48px; display: grid; grid-template-columns: 1fr 430px; gap: 56px; align-items: center; min-height: 100vh; }
+  .marca { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--roxo); }
+  .marca img { width: 46px; }
+  h1 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -.02em; margin: 22px 0 12px; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--rosa); }
+  .lead { font-size: 17px; color: var(--muted); max-width: 520px; line-height: 1.5; margin: 0 0 26px; }
+  .mao { font-family: 'Caveat', cursive; font-size: 26px; color: var(--roxo); margin: 0 0 10px; }
+
+  .abas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 560px; }
+  .aba { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; text-align: left; background: #fff; border: 2px solid transparent; border-radius: 18px; padding: 12px 14px; cursor: pointer; font: inherit; color: inherit; box-shadow: 0 4px 0 #e6dcf1, 0 6px 18px rgba(60,30,90,.07); transition: transform .08s ease, border-color .15s ease; text-decoration: none; }
+  .aba:hover { border-color: var(--lilas); }
+  .aba:active { transform: translateY(3px); box-shadow: 0 1px 0 #e6dcf1; }
+  .aba[aria-pressed="true"] { border-color: var(--roxo); background: var(--roxo-claro); }
+  .aba .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: #fff; }
+  .aba .ic svg { width: 22px; height: 22px; }
+  .aba b { display: block; font-size: 15px; }
+  .aba small { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+  .aba.larga { grid-column: 1 / -1; background: var(--ink); color: #fff; box-shadow: 0 4px 0 #000, 0 6px 18px rgba(60,30,90,.12); }
+  .aba.larga small { color: #c9c1d4; }
+
+  .dicas { margin-top: 26px; display: grid; gap: 8px; font-size: 14px; color: var(--muted); max-width: 560px; }
+  .dicas div { display: flex; gap: 10px; align-items: baseline; }
+  .dicas b { color: var(--ink); }
+  .codigo { font-family: 'Oswald', sans-serif; font-size: 18px; letter-spacing: .25em; color: var(--roxo); background: #fff; border-radius: 8px; padding: 1px 8px; }
+
+  .palco { display: grid; justify-items: center; gap: 16px; }
+  .celular { width: 400px; height: 820px; border-radius: 56px; background: #1e1a26; padding: 14px; box-shadow: 0 30px 60px rgba(60,30,90,.28), inset 0 0 0 2px #3a3346; position: relative; animation: flutuar 6s ease-in-out infinite; }
+  .celular::before { content: ''; position: absolute; top: 24px; left: 50%; transform: translateX(-50%); width: 110px; height: 30px; border-radius: 20px; background: #1e1a26; z-index: 2; }
+  .celular iframe { width: 100%; height: 100%; border: 0; border-radius: 44px; background: var(--bg); display: block; }
+  @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .rodape-palco { font-size: 13px; color: var(--muted); font-weight: 600; text-align: center; }
+  .rodape-palco a { color: var(--roxo); }
+
+  .so-celular { display: none; }
+  @media (max-width: 980px) {
+    .wrap { grid-template-columns: 1fr; gap: 28px; padding: 24px 16px 40px; min-height: 0; }
+    .palco { display: none; }
+    .so-celular { display: block; }
+    .abas { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<span class="bolha b1"></span><span class="bolha b2"></span><span class="bolha b3"></span>
+
+<div class="wrap">
+  <section>
+    <div class="marca"><img src="app/logo-ms.png" alt="" /> MS Learnings</div>
+    <h1>O app da sua turma, <em>um pouco todo dia.</em></h1>
+    <p class="lead">Prévia do aplicativo da English Bloom 27. Clique nas telas abaixo, toque nos blocos, responda os desafios e veja os pontos, a ofensiva e o ranking mudando na hora.</p>
+    <p class="mao">Teacher, pode clicar em tudo!</p>
+
+    <div class="abas" id="abas">
+      <button class="aba" data-src="app/?demo=aluno#/" aria-pressed="true">
+        <span class="ic" style="background:var(--roxo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 5l8 6.5V20H4z M9.5 20v-5h5v5"/></svg></span>
+        <span><b>Hoje</b><small>meta do dia, ofensiva e trilhas</small></span>
+      </button>
+      <button class="aba" data-src="app/?demo=aluno#/ranking" aria-pressed="false">
+        <span class="ic" style="background:var(--ouro)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12 M12 20V5 M19 20v-9"/></svg></span>
+        <span><b>Ranking</b><small>pódio da Liga Bloom</small></span>
+      </button>
+      <button class="aba" data-src="app/?demo=aluno#/diario" aria-pressed="false">
+        <span class="ic" style="background:var(--rosa)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h11a1 1 0 0 1 1 1v15H7a1 1 0 0 1-1-1z M6 17h12 M9 8h6"/></svg></span>
+        <span><b>Diário</b><small>anéis, gráficos e palavras</small></span>
+      </button>
+      <button class="aba" data-src="app/?demo=aluno#/perfil" aria-pressed="false">
+        <span class="ic" style="background:var(--verde)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6-4.5-4.1 6-.7z"/></svg></span>
+        <span><b>Perfil</b><small>medalhas, sons e lembretes</small></span>
+      </button>
+      <button class="aba" data-src="app/?sair=1#/" aria-pressed="false">
+        <span class="ic" style="background:var(--lilas)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></span>
+        <span><b>Primeiro acesso</b><small>como o aluno entra na turma</small></span>
+      </button>
+      <a class="aba" href="app/#/painel" target="_blank" rel="noopener">
+        <span class="ic" style="background:#4aa8f0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v10H4z M8 20h8 M12 16v4"/></svg></span>
+        <span><b>Painel da Teacher</b><small>abre em outra aba</small></span>
+      </a>
+      <a class="aba larga so-celular" href="app/?demo=aluno#/">
+        <span class="ic" style="background:var(--rosa)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18H7z M11 18h2"/></svg></span>
+        <span><b>Abrir o app em tela cheia</b><small>melhor jeito de ver no celular</small></span>
+      </a>
+    </div>
+
+    <div class="dicas">
+      <div><b>Som:</b> o app toca efeitos quando você acerta ou salva. Deixe o volume ligado.</div>
+      <div><b>Check-in da aula:</b> use o código <span class="codigo">2027</span></div>
+      <div><b>Primeiro acesso:</b> o código da turma é <span class="codigo">BLOOM27</span></div>
+      <div><b>Prévia:</b> os alunos, músicas e livros são de exemplo e nada sai do seu aparelho.</div>
+    </div>
+  </section>
+
+  <section class="palco" aria-label="Celular com o app">
+    <div class="celular"><iframe id="tela" src="app/?demo=aluno#/" title="App MS Learnings" allow="autoplay"></iframe></div>
+    <p class="rodape-palco">Quer ver no seu celular? Abra este mesmo link nele.</p>
+  </section>
+</div>
+
+<script>
+  const tela = document.getElementById('tela')
+  const telaCheia = matchMedia('(max-width: 980px)')
+  document.querySelectorAll('#abas button.aba').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (telaCheia.matches) { location.href = b.dataset.src; return }
+      document.querySelectorAll('#abas button.aba').forEach((x) => x.setAttribute('aria-pressed', x === b))
+      tela.src = b.dataset.src
+    })
+  })
+</script>
+</body>
+</html>
