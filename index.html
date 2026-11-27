@@ -23,7 +23,7 @@
   .b3 { width: 160px; height: 160px; background: #fff3d6; left: 46%; top: 8%; animation-delay: -9s; }
   @keyframes deriva { to { transform: translate(30px, 40px) scale(1.06); } }
 
-  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 32px 24px 48px; display: grid; grid-template-columns: 1fr 430px; gap: 56px; align-items: center; min-height: 100vh; }
+  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 24px 24px 24px; display: grid; grid-template-columns: 1fr 430px; gap: 56px; align-items: center; min-height: 100vh; }
   .marca { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--roxo); }
   .marca img { width: 46px; }
   h1 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -.02em; margin: 22px 0 12px; font-weight: 800; }
@@ -49,10 +49,11 @@
   .codigo { font-family: 'Oswald', sans-serif; font-size: 18px; letter-spacing: .25em; color: var(--roxo); background: #fff; border-radius: 8px; padding: 1px 8px; }
 
   .palco { display: grid; justify-items: center; gap: 16px; }
-  .celular { width: 400px; height: 820px; border-radius: 56px; background: #1e1a26; padding: 14px; box-shadow: 0 30px 60px rgba(60,30,90,.28), inset 0 0 0 2px #3a3346; position: relative; animation: flutuar 6s ease-in-out infinite; }
+  .moldura { width: calc(400px * var(--esc, 1)); height: calc(820px * var(--esc, 1)); }
+  .celular { transform: scale(var(--esc, 1)); transform-origin: top left; width: 400px; height: 820px; border-radius: 56px; background: #1e1a26; padding: 14px; box-shadow: 0 30px 60px rgba(60,30,90,.28), inset 0 0 0 2px #3a3346; position: relative; animation: flutuar 6s ease-in-out infinite; }
   .celular::before { content: ''; position: absolute; top: 24px; left: 50%; transform: translateX(-50%); width: 110px; height: 30px; border-radius: 20px; background: #1e1a26; z-index: 2; }
   .celular iframe { width: 100%; height: 100%; border: 0; border-radius: 44px; background: var(--bg); display: block; }
-  @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes flutuar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
   .rodape-palco { font-size: 13px; color: var(--muted); font-weight: 600; text-align: center; }
   .rodape-palco a { color: var(--roxo); }
 
@@ -116,13 +117,16 @@
   </section>
 
   <section class="palco" aria-label="Celular com o app">
-    <div class="celular"><iframe id="tela" src="app/?demo=aluno#/" title="App MS Learnings" allow="autoplay"></iframe></div>
+    <div class="moldura"><div class="celular"><iframe id="tela" src="app/?demo=aluno#/" title="App MS Learnings" allow="autoplay"></iframe></div></div>
     <p class="rodape-palco">Quer ver no seu celular? Abra este mesmo link nele.</p>
   </section>
 </div>
 
 <script>
   const tela = document.getElementById('tela')
+  // encolhe o celular pra caber inteiro na altura da tela
+  const ajusta = () => document.documentElement.style.setProperty('--esc', Math.min(1, (innerHeight - 90) / 820).toFixed(3))
+  ajusta(); addEventListener('resize', ajusta)
   const telaCheia = matchMedia('(max-width: 980px)')
   document.querySelectorAll('#abas button.aba').forEach((b) => {
     b.addEventListener('click', () => {
